@@ -80,6 +80,9 @@
 <body>
     <h2>Products List</h2>
 
+    {{-- <h3>Navigate</h3>
+    <button><a href="{{ url('') }}">Categories</a></button> --}}
+
     <div class="searchField">
         <form action="{{ route('products.view') }}" method="GET">
             <label for="keyword">Search Products: </label>
@@ -110,6 +113,8 @@
         <tr>
             <th>ID</th>
             <th>Product Name</th>
+            <th>Product Category</th>
+            <th>Product Brand</th>
             <th>Product Description</th>
             <th>Price</th>
             <th>Stock</th>
@@ -120,6 +125,8 @@
                 <tr>
                     <td>{{ $product->id }}</td>
                     <td>{{ $product->product_name }}</td>
+                    <td>{{ $product->category_id }}</td>
+                    <td>{{ $product->brand_id }}</td>
                     <td>{{ $product->product_description }}</td>
                     <td>Rp{{ number_format($product->price,2) }}</td>
                     <td>{{ $product->stock }}</td>
@@ -128,7 +135,7 @@
             @endforeach
         @else
             <tr>
-                <td colspan="6" style="text-align: center;">No data.</td>
+                <td colspan="8" style="text-align: center;">No data.</td>
             </tr>
         @endif
     </table>

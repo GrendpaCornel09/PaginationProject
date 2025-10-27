@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProductController;
 use App\Models\Products;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -15,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// Route::get('/', function () {
-//     return view('MainPage');
-// });
 Route::get('/',[ProductController::class,'frontEndData'])->name('products.view');
+// Route::get('/categories',function(){
+//     return View::make('categories-list');
+// });
