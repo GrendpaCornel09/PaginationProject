@@ -1,11 +1,14 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoriesController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\BrandsController;
 use App\Models\Categories;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+use function PHPSTORM_META\map;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,28 +20,34 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "api" middleware group. Make something great!
 |
 */
-
-// products
-Route::get('/products',[ProductController::class,'index']);
-Route::get('/products/{id}',[ProductController::class,'show']);
-Route::post('/products',[ProductController::class,'store']);
-Route::put('/products/{id}',[ProductController::class,'update']);
-Route::delete('/products/{id}',[ProductController::class,'destroy']);
-
-// categories
-Route::get('/categories',[CategoriesController::class,'index']);
-Route::get('/categories/{id}',[CategoriesController::class,'show']);
-Route::post('/categories',[CategoriesController::class,'store']);
-Route::put('/categories/{id}',[CategoriesController::class,'update']);
-Route::delete('/categories/{id}',[CategoriesController::class,'destroy']);
-
-// brands
-Route::get('/brands',[BrandsController::class,'index']);
-Route::get('/brands/{id}',[BrandsController::class,'show']);
-Route::post('/brands',[BrandsController::class,'store']);
-Route::put('/brands/{id}',[BrandsController::class,'update']);
-Route::delete('/brands/{id}',[BrandsController::class,'destroy']);
+Route::post('/login',[AuthController::class,'login'])->name('login');
+Route::post('/register',[AuthController::class,'register']);
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
+});
+
+Route::middleware('auth:sanctum')->group(function(){
+    // API resource routes
+    Route::apiResource('products',ProductController::class);
+    Route::apiResource('categories',CategoriesController::class);
+    Route::apiResource('brands',BrandsController::class);
+
+    Route::post('/logout',[AuthController::class,'logout']);
+
+    Route::get('/user',function(Request $request){
+        return $request->user();
+    });
+    Route::get('/dashboard',function(){
+        return response()->json([
+            'message'=>'dashboard data',
+            'user'=>auth()->user(),
+            'stats'=>[
+                'total_products'=>\App\Models\Products::count(),
+                'total_categories'=>\App\Models\Categories::count(),
+                'total_brands'=>\App\Models\Brands::count(),
+            ],
+            'timestamp'=>now(),
+        ]);
+    });
 });

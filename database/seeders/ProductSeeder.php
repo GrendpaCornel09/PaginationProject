@@ -16,11 +16,12 @@ class ProductSeeder extends Seeder
     {
         $products=[];
 
-        for($i=0;$i<100;$i++){
+        for($i=0;$i<5;$i++){
             $products[]=[
                 'product_name'=>Str::random(10),
-                //TODO create brand and category IDs from existing ones.
-                'product_description'=>Str::random(20),
+                'product_description'=>Str::random(5),
+                'category_id'=>1,
+                'brand_id'=>rand(1,5),
                 'price'=>rand(0,30000000)/100,
                 'stock'=>rand(0,100),
             ];

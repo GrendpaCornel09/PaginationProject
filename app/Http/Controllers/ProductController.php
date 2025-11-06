@@ -35,7 +35,7 @@ class ProductController extends Controller
     public function store(Request $request){
         $validator=Validator::make($request->all(),[
             'product_name'=>'required|string|max:50',
-            'product_description'=>'nullable|string|max:100',
+            'product_description'=>'required|nullable|string|max:100',
             'category_id'=>'required|integer|exists:category,id',
             'brand_id'=>'required|integer|exists:brand,id',
             'price'=>'required|numeric|min:0',
@@ -71,6 +71,7 @@ class ProductController extends Controller
     public function update(Request $request,string $id){
         $validator=Validator::make($request->all(),[
             'product_name'=>'required|string|max:50',
+            'product_description'=>'required|nullable|string|max:100',
             'price'=>'required|numeric|min:0',
             'stock'=>'required|integer|min:0',
         ]);
@@ -113,16 +114,23 @@ class ProductController extends Controller
 
     public function frontEndData(Request $request){
         $keyword=$request->input('keyword');
-        $sortBy=$request->input('sort_by','product_name');
+        $sortBy=$request->input('sort_by','id');
         $sortType=$request->input('sort_type','asc');
+        $categoryId=$request->input('category_id');
 
         $products = Products::query()
             ->when($keyword, function ($query, $keyword) {
             return $query->where('product_name', 'like', "%{$keyword}%")
                 ->orWhere('product_description', 'like', "%{$keyword}%");
             })
+            ->when($categoryId,function($query,$categoryId){
+                return $query->where('category_id',$categoryId);
+            })
             ->orderBy($sortBy ?? 'product_name', $sortType ?? 'asc')
+            ->with(['category','brand'])
             ->paginate(10);
-        return view('MainPage',compact('products','sortBy','sortType','keyword'));
+
+        $categories=\App\Models\Categories::all();
+        return view('MainPage',compact('products','sortBy','sortType','keyword','categories','categoryId'));
     }
 }

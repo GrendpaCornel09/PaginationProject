@@ -69,12 +69,23 @@
 
         .searchField{
             margin-bottom: 30px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
         }
 
         select{
             margin-bottom: 20px;
             padding: 5px;
+            border-radius: 4px;
+            border: 1px solid #fff;
         }
+
+        label{
+            margin-right: 10px;
+        }
+
+
     </style>
 </head>
 <body>
@@ -88,6 +99,17 @@
             <label for="keyword">Search Products: </label>
             <input type="text" name="keyword" id="keyword" value="{{ $keyword ?? '' }}">
             <br><br>
+
+            <label for="category_id">Filter by Category: </label>
+            <select name="category_id" id="category_id">
+                <option value="">All Categories</option>
+                @foreach ($categories as $category)
+                    <option value="{{ $category->id }}" {{ $categoryId==$category->id ? 'selected' : '' }}>
+                        {{ $category->product_category }}
+                    </option>
+                @endforeach
+            </select>
+            <br>
 
             <label>Sort: </label>
             <select name="sort_by" id="sort_by">
